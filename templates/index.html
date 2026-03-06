@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Invoice Extractor</title>
+
+    <style>
+
+            body{
+            font-family:Arial;
+            background:#f5f5f5;
+            text-align:center;
+            }
+
+            .container{
+            background:white;
+            width:600px;
+            margin:auto;
+            padding:30px;
+            margin-top:50px;
+            border-radius:10px;
+            box-shadow:0 0 10px #ccc;
+            }
+
+            table{
+            margin:auto;
+            margin-top:20px;
+            border-collapse:collapse;
+            }
+
+            td,th{
+            border:1px solid #ddd;
+            padding:8px;
+            }
+
+            button{
+            padding:10px 20px;
+            background:#007BFF;
+            color:white;
+            border:none;
+            border-radius:5px;
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+    <h2>AI Invoice Data Extractor</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="invoice" required>
+        <br><br>
+        <button type="submit">Upload Invoice</button>
+
+    </form>
+
+    {% if data %}
+
+    <h3>Extracted Invoice Data</h3>
+
+    <table>
+
+    {% for key,value in data.items() %}
+
+    <tr>
+    <th>{{key}}</th>
+    <td>{{value}}</td>
+    </tr>
+
+    {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/download">
+    <button>Download Excel</button>
+    </a>
+
+    {% endif %}
+
+    </div>
+
+</body>
+</html>
